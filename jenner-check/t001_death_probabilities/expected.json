@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-07T07:21:48.423436Z",
+  "_captured_run_id": "r_26640b35dd1f4a3aa8a7fb4a1548fa2c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.FEMALEDEATHPROB has 100 observations and 66 variables.",
+    "NOTE: The data set WORK.MALEDEATHPROB1 has 100 observations and 66 variables.",
+    "NOTE: The data set WORK.MALEDEATHPROB has 100 observations and 66 variables.",
+    "NOTE: The data set WORK.F_AGEGROUP has 100 observations and 70 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_log_transformed_models",
+  "source_file": "Death Probabilities.sas",
+  "source_blob_sha": "2b41d4a8174caf764f41a79856707fd677ed2229",
+  "source_commit": "97fd2143b58270eb5d93d64ffa2cf29afd55f878",
+  "notes": "Log-transformed regressions by sex and untransformed predictions. complete_merge supplied inline."
+}

@@ -1,0 +1,22 @@
+{
+  "_captured_at": "2026-12-07T07:21:50.818641Z",
+  "_captured_run_id": "r_0e08d3ad45cb4c429affdb552cc3fcfb",
+  "status": "ok",
+  "exit_code": 1,
+  "log_contains": [
+    "NOTE: The data set WORK.COMPLETE_MERGE has 100 observations and 10 variables.",
+    "NOTE: The data set WORK.ADULTMTOF has 200 observations and 4 variables.",
+    "NOTE: The data set WORK.ADULTMTOF1 has 100 observations and 6 variables.",
+    "NOTE: The data set WORK.UNTRANSFORM_ADULT has 100 observations and 9 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": [
+      "The variable lninfant_dp in the DROP, KEEP, or RENAME list has never been referenced."
+    ]
+  }
+}

@@ -1,0 +1,170 @@
+                                                   The Jenner System                07:21 Monday, December 7, 2026     1
+
+                                                   The GLM Procedure
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            gender           2  female male
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                   The GLM Procedure
+                                                 Dependent Variable: dp                          
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   1      0.00014070   0.00014070     33.16    <.0001
+                       Error                  98      0.00041588   0.00000424                    
+                       Corrected Total        99      0.00055659                                 
+
+                                        R-Square  Coeff Var  Root MSE   dp Mean
+                                        --------  ---------  --------  --------
+                                        0.252797   18.48568  0.002060  0.011144
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            gender           1  0.00014070   0.00014070     33.16    <.0001
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            gender           1   0.00014070   0.00014070     33.16    <.0001
+
+                                                Means for Effect: gender       
+
+                                         Level         Mean   Std Dev         N
+                                         --------  --------  --------  --------
+                                         female     0.00996   0.00223        50
+                                         male       0.01233   0.00188        50
+
+                                      Tukey's Studentized Range (HSD) Test for dp 
+
+                                             
+                                     -----------------------------------  --------
+                                     Alpha                                    0.05
+                                     Error Degrees of Freedom                   98
+                                     Error Mean Square                    0.000004
+                                     Critical Value of Studentized Range   2.80646
+                                     Minimum Significant Difference         0.0008
+
+                                                   The Jenner System                07:21 Monday, December 7, 2026     2
+
+                                                   The GLM Procedure
+                                                Class Level Information    
+
+                                            Class       Levels  Values     
+                                            --------  --------  -----------
+                                            gender           2  female male
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                   The GLM Procedure
+                                                 Dependent Variable: dp                          
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   1      0.00636869   0.00636869      7.86    0.0061
+                       Error                  98      0.07937757   0.00080998                    
+                       Corrected Total        99      0.08574627                                 
+
+                                        R-Square  Coeff Var  Root MSE   dp Mean
+                                        --------  ---------  --------  --------
+                                        0.074274   39.31473  0.028460  0.072390
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            gender           1  0.00636869   0.00636869      7.86    0.0061
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            gender           1   0.00636869   0.00636869      7.86    0.0061
+
+                                                Means for Effect: gender       
+
+                                         Level         Mean   Std Dev         N
+                                         --------  --------  --------  --------
+                                         female     0.06441   0.02575        50
+                                         male       0.08037   0.03093        50
+
+                                      Tukey's Studentized Range (HSD) Test for dp 
+
+                                             
+                                     -----------------------------------  --------
+                                     Alpha                                    0.05
+                                     Error Degrees of Freedom                   98
+                                     Error Mean Square                    0.000810
+                                     Critical Value of Studentized Range   2.80646
+                                     Minimum Significant Difference         0.0113
+
+                           Linear Regression of Infant Death Probabilities (Female vs. Male)                           3
+                                                                                    07:21 Monday, December 7, 2026
+
+                                                   The REG Procedure
+                                                     Model: MODEL1                                                      
+                                              Dependent Variable: f_infant                                              
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                 Analysis of Variance                          
+
+                                                     Sum of       Mean
+                        Source                 DF     Squares       Square    F Value    Pr > F
+                        ---------------  --------  ----------  -----------  ---------  --------
+                        Model                   1     0.09515      0.09515  171968.70    <.0001
+                        Error                  98  0.00005422  5.533021E-7                     
+                        Corrected Total        99     0.09520                                  
+
+                               Root MSE             0.00074    R-Square            0.9994
+                               Dependent Mean       0.03979    Adj R-Sq            0.9994
+                               Coeff Var            1.86933
+
+                                                  Parameter Estimates                         
+
+                          Variable         DF     Estimate  Standard Error   t Value  Pr > |t|
+                          ---------  --------  -----------  --------------  --------  --------
+                          Intercept         1  -0.00079194      0.00012293     -6.44    <.0001
+                          m_infant          1      0.81395         0.00196    414.69    <.0001
+
+                               Proc Loess of Adult Death Probabilities (Female vs. Male)                               4
+                                                                                    07:21 Monday, December 7, 2026
+
+
+                                                  The LOESS Procedure
+
+                                              Independent Variable Scaling
+                                                 Scaling applied: None
+
+                                                Statistic        m_adult
+
+                                                Minimum Value    0.00492
+                                                Maximum Value    0.01827
+
+                                              Dependent Variable: f_adult
+
+                                              Optimal Smoothing Criterion
+
+                                                 AICC    Smoothing Parameter
+
+                                            -14.37462                0.31500
+
+                                          Selected Smoothing Parameter: 0.315
+                                              Dependent Variable: f_adult
+
+                                                      Fit Summary
+
+                                       Fit Method                        kd Tree
+                                       Blending                           Linear
+                                       Number of Observations                100
+                                       Number of Fitting Points               21
+                                       kd Tree Bucket Size                     6
+                                       Degree of Local Polynomials             1
+                                       Smoothing Parameter               0.31500
+                                       Points in Local Neighborhood           31
+                                       Residual Sum of Squares           0.00002
+                                       Trace[L]                          7.32542
+                                       GCV                               0.00000
+                                       AICC                            -14.37462
+

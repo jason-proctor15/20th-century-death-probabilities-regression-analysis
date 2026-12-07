@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-07T07:21:56.924998Z",
+  "_captured_run_id": "r_8fc9eb76ec494255a8d8811ffb0ca679",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.COMPLETE_MERGE has 100 observations and 10 variables.",
+    "NOTE: The data set WORK.LOGREG_INF has 100 observations and 14 variables.",
+    "NOTE: The data set WORK.UNTRANSFORM_F_INF has 100 observations and 16 variables.",
+    "NOTE: The data set WORK.UNTRANSFORM_M_INF has 100 observations and 16 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
