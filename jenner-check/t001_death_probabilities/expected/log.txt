@@ -1,0 +1,239 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          options validvarname=any; /* the script uses name literals such as '0'n */
+NOTE: Option VALIDVARNAME changed to ANY.
+3
+4          *Death Probabilities for Men and Women across 20th century
+5
+6          *Female;
+7
+8          /* PROC IMPORT of the two .xlsx files replaced by inline copies of the same data (ages 0-64) */
+9          *Female - sample of DeathProbs_Female.xlsx (every third year, ages 0-64);
+10         data FemaleDeathProb;
+11           input year '0'n '1'n '2'n '3'n '4'n '5'n '6'n '7'n '8'n '9'n '10'n '11'n '12'n '13'n '14'n '15'n '16'n '17'n '18'n '19'n '20'n '21'n '22'n '23'n '24'n '25'n '26'n '27'n '28'n '29'n '30'n '31'n '32'n '33'n '34'n '35'n '36'n '37'n '38'n '39'n '40'n '41'n '42'n '43'n '44'n '45'n '46'n '47'n '48'n '49'n '50'n '51'n '52'n '53'n '54'n '55'n '56'n '57'n '58'n '59'n '60'n '61'n '62'n '63'n '64'n;
+12           datalines;
+124        ;
+125        run;
+NOTE: DATA WORK.FEMALEDEATHPROB
+
+NOTE: Processing inline DATALINES (111 lines)
+
+NOTE: The data set WORK.FEMALEDEATHPROB has 100 observations and 66 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+126
+127        *Male - sample of DeathProbs_Male.xlsx (every third year, ages 0-64);
+128        data MaleDeathProb1;
+129          input year '0'n '1'n '2'n '3'n '4'n '5'n '6'n '7'n '8'n '9'n '10'n '11'n '12'n '13'n '14'n '15'n '16'n '17'n '18'n '19'n '20'n '21'n '22'n '23'n '24'n '25'n '26'n '27'n '28'n '29'n '30'n '31'n '32'n '33'n '34'n '35'n '36'n '37'n '38'n '39'n '40'n '41'n '42'n '43'n '44'n '45'n '46'n '47'n '48'n '49'n '50'n '51'n '52'n '53'n '54'n '55'n '56'n '57'n '58'n '59'n '60'n '61'n '62'n '63'n '64'n;
+130          datalines;
+242        ;
+243        run;
+NOTE: DATA WORK.MALEDEATHPROB1
+
+NOTE: Processing inline DATALINES (111 lines)
+
+NOTE: The data set WORK.MALEDEATHPROB1 has 100 observations and 66 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+244
+245        data maledeathprob;
+246        set maledeathprob1;
+247        if year= ' ' then delete;
+248        run;
+NOTE: DATA WORK.MALEDEATHPROB
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      247:10
+
+NOTE: There were 100 observations read from the data set WORK.MALEDEATHPROB1.
+NOTE: The data set WORK.MALEDEATHPROB has 100 observations and 66 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+249
+250        proc print data=femaledeathprob;
+251        run;
+NOTE: PROC PRINT data=WORK.FEMALEDEATHPROB
+
+
+NOTE: There were 100 observations read from the data set WORK.FEMALEDEATHPROB.
+NOTE: PROC PRINT elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+252        proc print data=maledeathprob;
+253        run;
+NOTE: PROC PRINT data=WORK.MALEDEATHPROB
+
+
+NOTE: There were 100 observations read from the data set WORK.MALEDEATHPROB.
+NOTE: PROC PRINT elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+254
+255        **Separating age into age group**;
+256
+257        ****f_infant: 0 yrs old
+258
+259        	f_child: 1-11 yrs old
+260
+261        	f_teen: 12-17 yrs old
+262
+263        	f_adult: 18-64 yrs old;
+264
+265        data F_agegroup;
+266
+267        set femaledeathprob;
+268
+269        f_infant = mean('0'n);
+270
+271        f_child = mean(of '1'n -'11'n);
+272
+273        f_teen = mean(of '12'n-'17'n);
+274
+275        f_adult = mean(of '18'n-'64'n);
+276
+277        run;
+NOTE: DATA WORK.F_AGEGROUP
+
+
+NOTE: There were 100 observations read from the data set WORK.FEMALEDEATHPROB.
+NOTE: The data set WORK.F_AGEGROUP has 100 observations and 70 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+278
+279
+280
+281        data M_agegroup;
+282
+283        set maledeathprob;
+284
+285        m_infant = mean('0'n);
+286
+287        m_child = mean(of '1'n-'11'n);
+288
+289        m_teen = mean(of '12'n-'17'n);
+290
+291        m_adult = mean(of '18'n-'64'n);
+292
+293        run;
+NOTE: DATA WORK.M_AGEGROUP
+
+
+NOTE: There were 100 observations read from the data set WORK.MALEDEATHPROB.
+NOTE: The data set WORK.M_AGEGROUP has 100 observations and 70 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+294
+295
+296
+297        **SCATTERPLOT OF AGE GROUP BY YEAR**;
+298
+299        symbol1 color = blue I = join;
+300
+301        symbol2 color = green I = join;
+302
+303        symbol3 color = orange I = join;
+304
+305        symbol4 color = purple I = join;
+306
+307        ods graphics on;
+NOTE: ODS Graphics is ON (format=SVG).
+308
+309        axis1 label= (angle=90 "Death Probability");
+310
+311
+312
+313
+314        symbol1 color = blue I = join;
+315
+316        symbol2 color = green I = join;
+317
+318        symbol3 color = orange I = join;
+319
+320        symbol4 color = purple I = join;
+321
+322        axis1 label= (angle=90 "Death Probability");
+323
+324
+325        ods graphics off;
+NOTE: ODS Graphics is OFF.
+326
+327
+328
+329        *Only keep age group data;
+330
+331
+332        data f_var_only;
+333
+334        set f_agegroup;
+335
+336        keep year f_infant f_child f_teen f_adult;
+337
+338        run;
+NOTE: DATA WORK.F_VAR_ONLY
+
+
+NOTE: There were 100 observations read from the data set WORK.F_AGEGROUP.
+NOTE: The data set WORK.F_VAR_ONLY has 100 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+339
+340        proc sort data= f_var_only;
+341        by year;
+342        run;
+NOTE: PROC SORT data=WORK.F_VAR_ONLY
+
+NOTE: There were 100 observations read from the data set WORK.F_VAR_ONLY.
+NOTE: The data set WORK.F_VAR_ONLY has 100 observations and 5 variables.
+NOTE: PROC SORT statement used.
+343
+344        data m_var_only;
+345
+346        set m_agegroup;
+347
+348        keep year m_infant m_child m_teen m_adult;
+349
+350        run;
+NOTE: DATA WORK.M_VAR_ONLY
+
+
+NOTE: There were 100 observations read from the data set WORK.M_AGEGROUP.
+NOTE: The data set WORK.M_VAR_ONLY has 100 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+351
+352        proc sort data= m_var_only;
+353        by year;
+354
+355        run;
+NOTE: PROC SORT data=WORK.M_VAR_ONLY
+
+NOTE: There were 100 observations read from the data set WORK.M_VAR_ONLY.
+NOTE: The data set WORK.M_VAR_ONLY has 100 observations and 5 variables.
+NOTE: PROC SORT statement used.
+356
+357        data merge_data;
+358
+359        merge f_var_only m_var_only;
+360
+361        by year;
+362
+363        run;
+NOTE: DATA WORK.MERGE_DATA
+
+
+NOTE: There were 100 observations read from the data set WORK.F_VAR_ONLY.
+NOTE: There were 100 observations read from the data set WORK.M_VAR_ONLY.
+NOTE: The data set WORK.MERGE_DATA has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+364
+365
+366

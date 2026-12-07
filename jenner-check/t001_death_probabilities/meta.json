@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_death_probabilities",
+  "source_file": "Death Probabilities.sas",
+  "source_blob_sha": "2b41d4a8174caf764f41a79856707fd677ed2229",
+  "source_commit": "97fd2143b58270eb5d93d64ffa2cf29afd55f878",
+  "notes": "Import, age-group means and merge by year (first section of the script, plots omitted). Inline copy of both xlsx sheets, ages 0-64."
+}

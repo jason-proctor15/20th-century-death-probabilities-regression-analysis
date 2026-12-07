@@ -1,0 +1,250 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          options validvarname=any; /* the script uses name literals such as '0'n */
+NOTE: Option VALIDVARNAME changed to ANY.
+3
+4          *Death Probabilities for Men and Women across 20th century;
+5
+6          /* complete_merge (built in the original from the decade averages) supplied inline, computed from DeathProbs_Female/Male.xlsx */
+7          data complete_merge;
+8            input year f_infant f_child f_teen f_adult m_infant m_child m_teen m_adult decade $;
+9            datalines;
+121        ;
+122        run;
+NOTE: DATA WORK.COMPLETE_MERGE
+
+NOTE: Processing inline DATALINES (111 lines)
+
+NOTE: The data set WORK.COMPLETE_MERGE has 100 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+123
+124        *Kruskal-Wallis test;
+125
+126        data adultmtof;
+127
+128        set complete_merge;
+129
+130        array adult[2] f_adult m_adult;
+131
+132        do i = 1  to 2;
+133
+134        dp_adult = adult[i];
+135
+136        if i = 1 then gender = 'female';
+137
+138        else gender = 'male';
+139
+140        output;
+141
+142        end;
+143
+144        keep year decade gender dp_adult;
+145
+146        run;
+NOTE: DATA WORK.ADULTMTOF
+
+
+NOTE: There were 100 observations read from the data set WORK.COMPLETE_MERGE.
+NOTE: The data set WORK.ADULTMTOF has 200 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+147        data adultmtof1;
+148        set adultmtof;
+149        ln_dp_adult= log(dp_adult);
+150        if gender= "female" then sex=0;
+151        else sex=1;
+152        run;
+NOTE: DATA WORK.ADULTMTOF1
+
+
+NOTE: There were 100 observations read from the data set WORK.ADULTMTOF.
+NOTE: The data set WORK.ADULTMTOF1 has 100 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+153        proc print data= adultmtof1;
+154        run;
+NOTE: PROC PRINT data=WORK.ADULTMTOF1
+
+
+NOTE: There were 100 observations read from the data set WORK.ADULTMTOF1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+155
+156        proc reg data= adultmtof1;
+157        model ln_dp_adult= year sex;
+158        output out= predictmodel_adult predicted= lnhat;
+159        run;
+160
+161        data untransform_adult;
+NOTE: PROC REG data=WORK.ADULTMTOF1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Output dataset WORK.PREDICTMODEL_ADULT written.
+162        set predictmodel_adult;
+163        if sex=0 then
+164        valuehat_adult1= exp(lnhat);
+165        else
+166        valuehat_adult2=exp(lnhat);
+167
+168        run;
+NOTE: DATA WORK.UNTRANSFORM_ADULT
+
+
+NOTE: There were 100 observations read from the data set WORK.PREDICTMODEL_ADULT.
+NOTE: The data set WORK.UNTRANSFORM_ADULT has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+169        proc print data= untransform_adult;
+170        run;
+NOTE: PROC PRINT data=WORK.UNTRANSFORM_ADULT
+
+
+NOTE: There were 100 observations read from the data set WORK.UNTRANSFORM_ADULT.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+171
+172        proc sort data=untransform_adult;
+173        by sex;
+174        run;
+NOTE: PROC SORT data=WORK.UNTRANSFORM_ADULT
+
+NOTE: There were 100 observations read from the data set WORK.UNTRANSFORM_ADULT.
+NOTE: The data set WORK.UNTRANSFORM_ADULT has 100 observations and 9 variables.
+NOTE: PROC SORT statement used.
+175
+176        symbol1 value=circle color=bibg;
+177        symbol2 color=blue i=join;
+178        symbol3 color=red i=join;
+179
+180
+181        data infantmtof;
+182
+183        set complete_merge;
+184
+185        array infant[2] f_infant m_infant;
+186
+187        do i = 1 to 2;
+188
+189        dp_infant = infant[i];
+190
+191        if i = 1 then gender = 'female';
+192
+193        else gender = 'male';
+194
+195        output;
+196
+197        end;
+198        keep year decade gender dp_infant lninfant_dp;
+199
+200        run;
+NOTE: DATA WORK.INFANTMTOF
+
+WARNING: The variable lninfant_dp in the DROP, KEEP, or RENAME list has never been referenced.
+
+NOTE: There were 100 observations read from the data set WORK.COMPLETE_MERGE.
+NOTE: The data set WORK.INFANTMTOF has 200 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+201
+202        data infantmtof1;
+203        set infantmtof;
+204        ln_dp_infant= log(dp_infant);
+205        if gender= "female" then sex=0;
+206        else sex=1;
+207        run;
+NOTE: DATA WORK.INFANTMTOF1
+
+
+NOTE: There were 100 observations read from the data set WORK.INFANTMTOF.
+NOTE: The data set WORK.INFANTMTOF1 has 100 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+208        proc print data= infantmtof1;
+209        run;
+NOTE: PROC PRINT data=WORK.INFANTMTOF1
+
+
+NOTE: There were 100 observations read from the data set WORK.INFANTMTOF1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+210
+211        proc reg data= infantmtof1;
+212        model ln_dp_infant= year sex;
+213        output out= predictmodel predicted= lnhat;
+214        run;
+215
+216        data untransform;
+NOTE: PROC REG data=WORK.INFANTMTOF1
+
+NOTE: PROC REG: processed 1 job(s) in batch
+NOTE: Output dataset WORK.PREDICTMODEL written.
+217
+218        set predictmodel;
+219
+220        if sex=0 then
+221
+222        valuehat_infant1= exp(lnhat);
+223
+224        else
+225
+226        valuehat_infant2=exp(lnhat);
+227
+228
+229
+230        run;
+NOTE: DATA WORK.UNTRANSFORM
+
+
+NOTE: There were 100 observations read from the data set WORK.PREDICTMODEL.
+NOTE: The data set WORK.UNTRANSFORM has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+231
+232        proc print data= untransform;
+233
+234        run;
+NOTE: PROC PRINT data=WORK.UNTRANSFORM
+
+
+NOTE: There were 100 observations read from the data set WORK.UNTRANSFORM.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+235
+236
+237
+238        proc sort data=untransform;
+239
+240        by sex;
+241
+242        run;
+NOTE: PROC SORT data=WORK.UNTRANSFORM
+
+NOTE: There were 100 observations read from the data set WORK.UNTRANSFORM.
+NOTE: The data set WORK.UNTRANSFORM has 100 observations and 9 variables.
+NOTE: PROC SORT statement used.
+243
+244        symbol1 value=circle color=bibg;
+245
+246        symbol2 color=blue i=join;
+247
+248        symbol3 color=red i=join;
+249
+250
+251
+252
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics1.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals1.svg

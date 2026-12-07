@@ -1,0 +1,178 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          options validvarname=any; /* the script uses name literals such as '0'n */
+NOTE: Option VALIDVARNAME changed to ANY.
+3
+4          *Death Probabilities for Men and Women across 20th century;
+5
+6          /* complete_merge (built in the original from the decade averages) supplied inline, computed from DeathProbs_Female.xlsx / DeathProbs_Male.xlsx */
+7          data complete_merge;
+8            input year f_infant f_child f_teen f_adult m_infant m_child m_teen m_adult decade $;
+9            datalines;
+121        ;
+122        run;
+NOTE: DATA WORK.COMPLETE_MERGE
+
+NOTE: Processing inline DATALINES (111 lines)
+
+NOTE: The data set WORK.COMPLETE_MERGE has 100 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+123
+124        **************ANOVA*************;
+125
+126        *ANOVA of Male to Female Infants and Adults;
+127
+128
+129
+130        data ANOVA_mtof;
+131
+132        set complete_merge;
+133
+134        array agegroup[2] f_adult m_adult;
+135
+136        do i = 1  to 2;
+137
+138        dp = agegroup[i];
+139
+140        if i = 1 then gender = 'female';
+141
+142        else gender = 'male';
+143
+144        output;
+145
+146        end;
+147
+148        keep year decade gender dp;
+149
+150        run;
+NOTE: DATA WORK.ANOVA_MTOF
+
+
+NOTE: There were 100 observations read from the data set WORK.COMPLETE_MERGE.
+NOTE: The data set WORK.ANOVA_MTOF has 200 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+151
+152
+153
+154        proc glm data=ANOVA_mtof;
+155
+156        class gender;
+157
+158        model dp = gender;
+159
+160        means gender/tukey;
+161
+162        run;
+163
+164
+165
+166        data infant_mtof;
+NOTE: PROC GLM data=WORK.ANOVA_MTOF
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+167
+168        set complete_merge;
+169
+170        array infant[2] f_infant m_infant;
+171
+172        do i = 1  to 2;
+173
+174        dp = infant[i];
+175
+176        if i = 1 then gender = 'female';
+177
+178        else gender = 'male';
+179
+180        output;
+181
+182        end;
+183
+184        keep year decade gender dp;
+185
+186        run;
+NOTE: DATA WORK.INFANT_MTOF
+
+
+NOTE: There were 100 observations read from the data set WORK.COMPLETE_MERGE.
+NOTE: The data set WORK.INFANT_MTOF has 200 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+187
+188
+189
+190        proc glm data=infant_mtof;
+191
+192        class gender;
+193
+194        model dp = gender;
+195
+196        means gender/tukey;
+197
+198        run;
+199
+200
+201
+202
+203
+204
+205        *Linear regression for Infant DP;
+206
+207        ods graphics on;
+208
+209        proc reg data = complete_merge;
+NOTE: PROC GLM data=WORK.INFANT_MTOF
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+NOTE: ODS Graphics is ON (format=SVG).
+210
+211        Model  f_infant = m_infant;
+212
+213        Title "Linear Regression of Infant Death Probabilities (Female vs. Male)";
+214
+215        run;
+216
+217
+218
+219        *Proc Loess for Adult DP;
+220
+221        proc loess data = complete_merge;
+NOTE: PROC REG data=WORK.COMPLETE_MERGE
+
+NOTE: PROC REG: processed 1 job(s) in batch
+222
+223        Model  f_adult = m_adult;
+224
+225        Title "Proc Loess of Adult Death Probabilities (Female vs. Male)";
+226
+227        run;
+NOTE: PROC LOESS data=WORK.COMPLETE_MERGE
+
+228
+229        ods graphics off;
+NOTE: ODS Graphics is OFF.
+230
+231
+232
+233
+234
+235
+NOTE: ODS plot written: ./ods_output/glm_boxplot.svg
+NOTE: ODS plot written: ./ods_output/glm_boxplot1.svg
+NOTE: ODS plot written: ./ods_output/glm_linesplot.svg
+NOTE: ODS plot written: ./ods_output/glm_boxplot2.svg
+NOTE: ODS plot written: ./ods_output/glm_boxplot3.svg
+NOTE: ODS plot written: ./ods_output/glm_linesplot1.svg
+NOTE: ODS plot written: ./ods_output/reg_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/reg_residuals.svg
+NOTE: ODS plot written: ./ods_output/reg_fitplot.svg
+NOTE: ODS plot written: ./ods_output/loess_fitplot.svg
+NOTE: ODS plot written: ./ods_output/loess_residualplot.svg
+NOTE: ODS plot written: ./ods_output/loess_diagnosticspanel.svg
+NOTE: ODS plot written: ./ods_output/loess_criterionplot.svg

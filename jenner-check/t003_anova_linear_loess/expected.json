@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-07T07:21:53.476335Z",
+  "_captured_run_id": "r_56ca842c8eeb4d018e4bc871e2562c05",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.COMPLETE_MERGE has 100 observations and 10 variables.",
+    "NOTE: The data set WORK.ANOVA_MTOF has 200 observations and 4 variables.",
+    "NOTE: The data set WORK.INFANT_MTOF has 200 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
